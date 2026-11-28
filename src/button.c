@@ -43,8 +43,16 @@ static uint32_t async_button_timeout = 0;
 static uint32_t async_button_led_mode = MODE_MOUNTED;
 #endif
 
+/* Set by the application (card thread) while it waits for the user through another input, e.g. a fingerprint
+ * sensor, so the USB thread reports CTAPHID_KEEPALIVE status UPNEEDED instead of PROCESSING. */
+static volatile bool user_action_pending = false;
+
+void user_action_pending_set(bool pending) {
+    user_action_pending = pending;
+}
+
 bool is_req_button_pending(void) {
-    return req_button_pending;
+    return req_button_pending || user_action_pending;
 }
 
 volatile bool cancel_button = false;
