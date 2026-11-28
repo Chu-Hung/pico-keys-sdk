@@ -45,5 +45,6 @@ extern void button_wait_start_timeout(uint32_t timeout_seconds);
 extern int (*button_pressed_cb)(uint8_t);
 
 extern bool is_req_button_pending(void);
+extern void user_action_pending_set(bool pending);
 
 #endif // BUTTON_H
